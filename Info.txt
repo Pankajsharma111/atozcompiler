@@ -1,0 +1,176 @@
+npm install -g express-generator && express backend --view=ejs
+
+npm i cors mongoose jsonwebtoken bcryptjs
+
+Dell@PankajPC MINGW64 /d/MERN/atozcompiler/backend
+$ npx nodemon
+npm start
+
+post(body=>json)
+http://localhost:3000/signUp
+
+{
+  "fullName":"test name",
+  "email":"email@gmail.com",
+  "pwd":"password"
+}
+
+post
+http://localhost:3000/login
+{
+  "email":"human@gmail.com",
+  "pwd":"password"
+}
+
+{
+  "success": true,
+  "msg": "User logged in successfully",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRjZWM0ZjMyYWM2ZjUxMTg4ZTkxOWQiLCJpYXQiOjE3NjY2NDkzODN9.lbuscGEkYEfwTtC9yGJZLKhnJUAp1ndX3kBGkcFRJt8"
+}
+
+post
+http://localhost:3000/createProj
+{
+  "name":"HelloProgram",
+  "projLanguage":"java",
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRjZWM0ZjMyYWM2ZjUxMTg4ZTkxOWQiLCJpYXQiOjE3NjY2NDkzODN9.lbuscGEkYEfwTtC9yGJZLKhnJUAp1ndX3kBGkcFRJt8",
+  "version":"1.1"
+}
+{
+  "success": true,
+  "msg": "Project created successfully",
+  "projectId": "694cef0922a956524ca98747"
+}
+
+Post
+http://localhost:3000/saveProject
+{
+  "code":"System.out.println('Hello Duniya')",
+  "projectId":"694cef0922a956524ca98747",
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRjZWM0ZjMyYWM2ZjUxMTg4ZTkxOWQiLCJpYXQiOjE3NjY2NDkzODN9.lbuscGEkYEfwTtC9yGJZLKhnJUAp1ndX3kBGkcFRJt8"
+}
+{
+  "success": true,
+  "msg": "Project saved successfully"
+}
+
+Post
+http://localhost:3000/getProjects
+{
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRjZWM0ZjMyYWM2ZjUxMTg4ZTkxOWQiLCJpYXQiOjE3NjY2NDkzODN9.lbuscGEkYEfwTtC9yGJZLKhnJUAp1ndX3kBGkcFRJt8"
+}
+{
+  "success": true,
+  "msg": "Projects fetched successfully",
+  "projects": [
+    {
+      "_id": "694cef0922a956524ca98747",
+      "name": "HelloProgram",
+      "projLanguage": "java",
+      "code": "System.out.println('Hello Duniya')",
+      "createdBy": "694cec4f32ac6f51188e919d",
+      "version": "1.1",
+      "date": "2025-12-25T08:00:09.709Z",
+      "__v": 0
+    },
+    {
+      "_id": "694cef0922a956524ca98747",
+      "name": "HelloProgram",
+      "projLanguage": "java",
+      "code": "System.out.println('Hello Duniya')",
+      "createdBy": "694cec4f32ac6f51188e919d",
+      "version": "1.1",
+      "date": "2025-12-25T08:00:09.709Z",
+      "__v": 0
+    }
+  ]
+}
+
+Post
+http://localhost:3000/getProject
+{
+  "projectId":"694cef0922a956524ca98747",
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTRjZWM0ZjMyYWM2ZjUxMTg4ZTkxOWQiLCJpYXQiOjE3NjY2NDkzODN9.lbuscGEkYEfwTtC9yGJZLKhnJUAp1ndX3kBGkcFRJt8"
+}
+{
+  "success": true,
+  "msg": "Project fetched successfully",
+  "project": {
+    "_id": "694cef0922a956524ca98747",
+    "name": "HelloProgram",
+    "projLanguage": "java",
+    "code": "System.out.println('Hello Duniya')",
+    "createdBy": "694cec4f32ac6f51188e919d",
+    "version": "1.1",
+    "date": "2025-12-25T08:00:09.709Z",
+    "__v": 0
+  }
+}
+
+
+
+
+Frontend
+
+Dell@PankajPC MINGW64 /d/MERN/atozcompiler
+$ npm create vite@latest
+Need to install the following packages:
+create-vite@8.2.0
+Ok to proceed? (y) y
+
+
+> npx
+> create-vite
+
+│
+◇  Project name:
+│  frontend
+│
+◇  Select a framework:
+│  React
+│
+◇  Select a variant:
+│  JavaScript
+│
+◇  Use rolldown-vite (Experimental)?:
+│  No
+│
+◇  Install with npm and start now?
+│  Yes
+│
+◇  Scaffolding project in D:\MERN\atozcompiler\frontend...
+│
+◇  Installing dependencies with npm...
+
+added 157 packages, and audited 158 packages in 54s
+
+33 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+│
+◇  Starting dev server...
+
+> frontend@0.0.0 dev
+> vite
+
+
+  VITE v7.3.0  ready in 315 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+
+  npm i react-router-dom react-icons
+
+  rafce
+
+  npm install tailwindcss @tailwindcss/vite
+  https://tailwindcss.com/docs/installation/using-vite
+
+  npm i @monaco-editor/react
+
+  npm i react-toastify@5.5.0
+npm install react-toastify
+
+  npm install react-select
